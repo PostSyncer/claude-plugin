@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.PostSyncer/postsyncer",
   "title": "PostSyncer",
-  "description": "Schedule posts in your brand voice across 12 platforms, with reviews, webhooks and analytics.",
+  "description": "Schedule posts in your brand voice across 14 platforms, with reviews, webhooks and analytics.",
   "repository": {
     "url": "https://github.com/PostSyncer/claude-plugin",
     "source": "github"
   },
   "websiteUrl": "https://postsyncer.com",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "remotes": [
     {
       "type": "streamable-http",
