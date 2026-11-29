@@ -99,6 +99,7 @@ Read the brand before you write anything.
 
 - `get-analytics-summary` (every workspace), `get-analytics-workspace`, `get-analytics-account`: pass `start_date` and `end_date` to count only posts published in that range. On Free, their numbers cover the last 7 days.
 - `get-analytics-post`: how one post did on each network. It takes no dates, and Free doesn't limit it. All analytics tools need `analytics:read`.
+- `get-analytics-account` also gives, on paid plans, `audience` for Instagram, Threads, YouTube and LinkedIn Pages: who follows the account (countries, cities, ages and gender; a Page's industries, seniority, job functions and company sizes) and its follows and unfollows, link taps or clicks, or Page views over the dates. For Instagram, `audience.online_hours.best` is the 3 weekday-hours (0 = Sunday, on the workspace's clock) its followers are most online: a real best time to post there, so say where it comes from. Instagram and Threads share who follows from 100 followers. A Google Business Profile location's `google_business.search_terms` is what people searched to find it, by month.
 - `sync-post-analytics` refreshes a post's numbers from the networks in the background. On Free it reads nothing and answers `skipped: true`.
 
 ## Webhooks
