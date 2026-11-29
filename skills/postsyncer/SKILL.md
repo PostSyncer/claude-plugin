@@ -169,7 +169,7 @@ The people who commented on a workspace's posts, as PostSyncer already keeps the
 
 - `publish_now` posts to real accounts at once. When the user's intent is unclear, use `draft` or `schedule` and confirm before publishing.
 - Tools named `delete-*`, `hide-comment`, `reply-to-review` and replies to social comments act on real accounts or remove data. Call them only when the user clearly asked.
-- `delete-post` also deletes a published post from the networks, except Instagram and TikTok, where it stays up. Make sure the user means everywhere.
+- `delete-post` also deletes a published post from the networks, except Instagram and TikTok, where it stays up. On Discord it also deletes the thread PostSyncer's bot started for the post, members' replies included. Make sure the user means everywhere.
 - `invite-team-member` and a resent invitation email a real person, `delete-workspace` removes a whole workspace, and a blog feed set to `DAILY` or `AUTO_QUEUE` publishes on its own. Ask first.
 - Echo back what you made: networks, accounts, time, and the post ID from the answer.
 
