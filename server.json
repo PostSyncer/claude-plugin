@@ -7,8 +7,8 @@
     "url": "https://github.com/PostSyncer/claude-plugin",
     "source": "github"
   },
-  "websiteUrl": "https://postsyncer.com",
-  "version": "1.6.0",
+  "websiteUrl": "https://postsyncer.com/mcp-social-media",
+  "version": "1.6.1",
   "remotes": [
     {
       "type": "streamable-http",

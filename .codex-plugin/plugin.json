@@ -7,7 +7,7 @@
     "email": "support@postsyncer.com",
     "url": "https://postsyncer.com"
   },
-  "homepage": "https://postsyncer.com/docs",
+  "homepage": "https://postsyncer.com/mcp-social-media",
   "repository": "https://github.com/PostSyncer/claude-plugin",
   "license": "MIT",
   "keywords": ["postsyncer", "social-media", "scheduling", "analytics", "mcp"],
