@@ -1,12 +1,12 @@
 ---
 name: postsyncer
-description: Schedule, publish, and analyze social media posts with PostSyncer across 14 platforms — X (Twitter), Instagram, Facebook, LinkedIn, TikTok, YouTube, Threads, Bluesky, Mastodon, Pinterest, Telegram, Google Business Profile, Slack, and Discord. Use for writing posts in a workspace's brand voice, creating or scheduling posts, uploading media, saved snippets and hashtag groups, campaigns and labels, comments and Google reviews, webhooks, performance analytics, workspaces and their settings, the team, notifications, blog-to-social feeds and products.
+description: Schedule, publish, and analyze social media posts with PostSyncer across 14 platforms — X (Twitter), Instagram, Facebook, LinkedIn, TikTok, YouTube, Threads, Bluesky, Mastodon, Pinterest, Telegram, Google Business Profile, Slack, and Discord. Use for writing posts in a workspace's brand voice, creating, scheduling or approving posts, uploading media, saved snippets and hashtag groups, campaigns and labels, comments and Google reviews, webhooks, performance analytics, workspaces and their settings, the team, notifications, blog-to-social feeds and products.
 homepage: https://postsyncer.com/docs
 ---
 
 # PostSyncer
 
-PostSyncer manages social content the same way the PostSyncer app and API do: workspaces and their brand, connected social accounts, posts (publish now, schedule, draft, repeat), approvals and post history, the media library and folders, saved snippets and hashtag groups, labels, campaigns, comments, Google reviews, webhooks, performance analytics, workspaces and their settings, the team, notifications, blog-to-social feeds and products.
+PostSyncer manages social content the same way the PostSyncer app and API do: workspaces and their brand, connected social accounts, posts (publish now, schedule, draft, repeat), approvals and client sign-off, post history, the media library and folders, saved snippets and hashtag groups, labels, campaigns, comments, Google reviews, webhooks, performance analytics, workspaces and their settings, the team, notifications, blog-to-social feeds and products.
 
 Everything runs through the bundled **PostSyncer MCP server** (`https://postsyncer.com/mcp`). Its tools mirror PostSyncer's public REST API v1. If the PostSyncer tools are missing, ask the user to connect the `postsyncer` server in `/mcp`.
 
@@ -35,15 +35,30 @@ Read the brand before you write anything.
 - **First comment**: add a content item with `is_first_comment: true` and optional `first_comment_delay` (minutes after publish, default 1). It goes out as a comment on Instagram, Facebook, LinkedIn and YouTube, as a reply at the end of the thread on X, Threads, Bluesky and Mastodon, and as a reply in the message's thread on Slack and Discord. TikTok, Pinterest, Telegram and Google Business Profile get no first comment, so put links needed there in the main caption. Mark at most one item, and keep at least one normal item.
 - **Scheduling**: `schedule_type: "schedule"` without `schedule_for` takes the workspace's next free queue time, and is refused when none is free (unless the post goes for approval). `schedule_for.timezone` (an IANA name) sets that post's time only and never changes the workspace's timezone. With `publish_now`, status `IN_QUEUE` means it is publishing right now.
 - **Editing**: with `update-post`, send the full `content` and leave `schedule_type` out unless the user wants to change when the post goes out; the post keeps its time. A scheduled or waiting-for-approval post whose time has passed moves to the next free queue time, or keeps that time when none is free. `draft` takes it off the schedule. Pass `content_version` from `get-post` so you don't overwrite someone else's edit. If the user's role can't publish, a change to a scheduled post, this way or with `draft`, is refused and nothing is saved; with the user's yes, send it again with `schedule_type: "schedule"` to ask for a new approval.
-- **Repeat posting**: set `repeatable: true` with `repeatable_times`, `repeatable_gap` and `repeatable_gap_unit` (`minutes` to `months`). `repeatable_accounts` limits repeats to some account IDs.
+- **Repeat posting**: set `repeatable: true` with `repeatable_times` (1 to 30), `repeatable_gap` (1 to 100) and `repeatable_gap_unit` (`minutes` to `months`). `repeatable_accounts` limits repeats to some account IDs.
 - **Targeting**: leave out `accounts` to use the workspace's default account, or pass account IDs from `list-accounts`. An account belongs to one workspace; keep to workspace boundaries.
 - **Slack and Discord**: an account is a whole Slack workspace or Discord server, and each post goes to one channel: `accounts[].settings.channel_id` from `list-slack-posting-channels` or `list-discord-channels`, unless the account's `post_defaults` have one. A Discord forum or media channel also needs `thread_name` (the topic's title), and a tag in `applied_tags` when its `requires_tag` is true; a poll can't go there. `list-slack-channels` is for notifications, not posts.
 - **Media required**: TikTok, Instagram, YouTube and Pinterest need a photo or video (YouTube a video); they can't post text alone. A Google Business Profile gallery post needs one too, and so does a Facebook Story or Reel. A Reel on Instagram or Facebook needs a video: one of photos alone is refused, even as a draft, since it would go out as a feed post. A draft without one is saved, and the `create-post` or `update-post` answer lists each such account in `needs_media` with a `message`; scheduling or publishing it is refused. Add a photo or video the user gave or asked for, or tell the user what each account needs. Never call such a post ready.
 - **Per-network options** go in `accounts[].settings`: Instagram post type and people tags, TikTok privacy, YouTube Shorts, tags and playlist (from `get-account`'s `playlists`), the Pinterest board (from `get-account`'s `boards`) and section (`list-pinterest-board-sections`), polls on X, Threads, LinkedIn and Mastodon, who can reply on X, Threads and Bluesky, a Telegram pin, Discord polls, embeds and forum tags, a Slack header and button, and more. `create-post`'s schema lists every key. A setting a network refuses once the post is up (a playlist, a pin, a reply rule) leaves the post published with a `setting_not_applied` note: tell the user.
-- **Post defaults**: each account can keep the settings its new posts start from. `get-account` and `list-accounts` show them as `post_defaults`; `update-account-defaults` sets them all at once (`{}` clears them). `create-post` starts each account from them, and so does `update-post` for an account new to the post. Settings you send win, and `use_account_defaults: false` skips the defaults. They can also hold the account's own `hashtags` (added at the end of its caption; never on X, which gets only the tags typed in the text) and `first_comment`, with `first_comment_delay` (minutes after the post, 0 to 10080; 0 sends it with an X, Threads, Bluesky, Mastodon, Slack or Discord thread) and `first_comment_media` (media library ids: 1 photo or GIF on Facebook and LinkedIn, none on Instagram and YouTube, what a reply takes on X, Threads, Bluesky, Mastodon, Slack and Discord). The same keys work in `accounts[].settings` for one post. Posts already made keep their settings. Change them only when the user asks, and confirm first: every new post on the account starts from them.
+- **Post defaults**: each account can keep the settings its new posts start from. `get-account` and `list-accounts` show them as `post_defaults`; `update-account-defaults` sets them all at once (`{}` clears them). `create-post` starts each account from them, and so does `update-post` for an account new to the post. Settings you send win, and `use_account_defaults: false` skips the defaults. They can also hold the account's own `hashtags` (added at the end of its caption, up to 5 on Instagram; never on X, which gets only the tags typed in the text) and `first_comment`, with `first_comment_delay` (minutes after the post, 0 to 10080; 0 sends it with an X, Threads, Bluesky, Mastodon, Slack or Discord thread) and `first_comment_media` (media library ids: 1 photo or GIF on Facebook and LinkedIn, none on Instagram and YouTube, what a reply takes on X, Threads, Bluesky, Mastodon, Slack and Discord). The same keys work in `accounts[].settings` for one post. Posts already made keep their settings. Change them only when the user asks, and confirm first: every new post on the account starts from them.
 - **LinkedIn tags (@mentions)**: call `find-linkedin-mentions` with the LinkedIn `account_id` the post goes out from and a `query` (a name, or a company's LinkedIn link or short name). Put the chosen result's `text` into the post text exactly as returned; a plain "@Name" typed by hand is not a tag. If `people_search` is `needs_reconnect`, Page followers can't be searched until the account is reconnected in PostSyncer. Other networks in the same post show just the name.
-- **Approvals**: when the user's workspace role can't publish, the post goes for approval (status `PENDING_APPROVAL`). `approve-post` approves it, with `publish`, `schedule` or `draft` for what happens next. Call it only when the user asks to approve a specific post.
+- **Approvals**: when the user's workspace role can't publish, the post goes for approval (status `PENDING_APPROVAL`). See [Approvals](#approvals).
 - **Reconnects**: an account with `needs_reconnect` is left out when scheduling or publishing. The answer lists it in `skipped_accounts` with the network's reason and `reconnect_url`: tell the user and give them that link. When `get-account` shows `posts_to_put_back` after a reconnect, tell the user the numbers and offer `put-back-account-posts`.
+
+## Approvals
+
+- `list-posts` with `status: PENDING_APPROVAL` lists the posts waiting for approval, and `REJECTED` the ones sent back. `get-post` gives `approval` (pending, approved, rejected with the reason, or overridden; who it was sent to and who answered) and `review_version`.
+- **Approve** only when the user asks to approve that post: `get-post` it, show it to them, and call `approve-post` with that answer's `review_version` and a `type`: `publish` posts it now, `schedule` schedules it at `schedule_for` or its own time, `draft` leaves it a draft. If what an approver reviews changed since (its text, media, accounts, time or settings), nothing is approved and the answer names the new `review_version`: read it again, show the user what changed, and approve the new version only on their yes.
+- **Reject** only when the user asks: `reject-post` the same way, with the `review_version` and the user's own words as `reason`. The post goes back to its writer as `REJECTED`, and they get the reason by email while still in the workspace. Nothing is published.
+- Without client approvals, if the user's role can publish, sending a `PENDING_APPROVAL` or `REJECTED` post with `schedule` or `publish_now` skips approval: it goes out without anyone approving it, and the people it was sent to are told. Say so before you send it.
+- **Client sign-off** is rolling out. Its tools and fields show only in a workspace that has client approvals on. There a post waits for a team check, then the client's sign-off, and sending a waiting post on with `schedule` or `publish_now` is refused (`use_override`): use `override-approval` instead.
+  - `get-post` gives `approval.steps` and `needs_answer_by`, and `list-posts` takes `approval_step`. The team's `approve-post` hands the post to the client at the post's own time; the client answers from their own review link, with no login. Tell the user it waits for the client.
+  - `create-post` and `update-post` with `schedule` or `publish_now` take the send step's fields: `send_for_approval`, `approver_ids`, `client_signer_ids`, `team_note`, `client_note`, `answer_by` and `post_when_approved`. When the answer's `approval_request.warning` is `no_signers`, nobody signs the post off yet: tell the user.
+  - These ask or email real people, so call them only on the user's yes: `send-post-to-client` (email a post waiting for the client now, at most once a day), `send-post-back-to-client` (after the client asked for changes and the post changed), `send-post-back-for-team-check` (a changed post goes through the team check again), `change-post-reviewers` (who checks or signs off a waiting post) and `resend-client-review-link`.
+  - `override-approval` sends a waiting post on without the answer it waits for (`approve_for_them` or `post_now`), with the user's own `reason`, which only the team reads. It posts to the networks: confirm the post, the action and the reason first.
+  - `withdraw-approval-request` takes a waiting post back to a draft and emails no one. Ask first.
+  - Client reviewers sign off from a review link without joining the team: `list-client-reviewers`, `add-client-reviewer` (`name` and `email`; the answer shows their private link once and emails no one), `update-client-reviewer` (`disabled: true` stops their link at once) and `remove-client-reviewer`.
+  - A team comment can be for the team or the client (`visibility`) and can suggest an edit. `accept-comment-suggestion` changes the post's words and publishes nothing (ask first), `dismiss-comment-suggestion` closes the suggestion, and `resolve-comment` resolves a thread or opens it again.
 
 ## Finding posts
 
@@ -65,7 +80,9 @@ Read the brand before you write anything.
 
 ## Connecting accounts
 
-- `create-account-connect-link` gives a link where the user, or their client, signs in to the network and picks the accounts; no PostSyncer login is needed. One network per link, and it expires after 7 days. Then `list-accounts` shows the new accounts.
+- `create-account-connect-link` gives a link where the user, or their client, signs in to a network and picks the accounts; no PostSyncer login is needed. Pass one network as `provider` or several as `providers`: the page has a button for each. One connect per network, for 7 days; the link stops if whoever made it leaves the workspace or can no longer add accounts. Then `list-accounts` shows the new accounts.
+- `list-account-connect-links` lists the workspace's links with each one's `state` (`open`, `used`, `expired`, `revoked` or `stopped`) and the networks connected through it. An open link has its `url`; for a `stopped` one, make a new link.
+- `revoke-account-connect-link` takes back an open or stopped link at once; accounts already connected through it stay, and nobody is emailed. Ask first.
 - `get-account` shows one account, how many scheduled posts go to it, its `post_defaults`, and Pinterest `boards`.
 - `delete-account` disconnects an account, and scheduled posts that go only to it move to drafts. Tell the user the `scheduled_posts` numbers from `get-account` and confirm first.
 
@@ -83,7 +100,7 @@ Read the brand before you write anything.
 
 - `list-comments` (`post_id`): social comments by default; `source: INTERNAL` for team notes. `needs_reply` marks questions nobody from the workspace answered.
 - `get-comment-summary`: how many comments need a reply, and how many team threads wait on the user.
-- `create-comment`: without `parent_comment_id` it is a team note that stays in PostSyncer, and it can take `mentions`: the user ids from `list-post-people`. With `parent_comment_id` set to a social comment, the reply goes out on the network; it can't take `mentions`.
+- `create-comment`: without `parent_comment_id` it is a team note that stays in PostSyncer, and it can take `mentions`: the user ids from `list-post-people`. With `parent_comment_id` set to a social comment, the reply goes out on the network; it can't take `mentions`. A Facebook reply takes a photo or a GIF, never a video: one with a video isn't sent.
 - `get-comment`, `update-comment` (author only; it changes PostSyncer's copy, and the network keeps the old words).
 - `delete-comment`: Facebook and Instagram delete a comment from the network, and LinkedIn is asked to. Bluesky and Mastodon delete only the account's own replies: anyone else's stays up, and on Bluesky PostSyncer still marks it deleted, so don't tell the user it was removed. X and Threads hide other people's comments instead (X also hides a reply sent from PostSyncer), and YouTube rejects them, which removes them for good. On Slack and Discord only a comment sent from PostSyncer is there to delete. PostSyncer can't delete TikTok, Pinterest, Telegram or Google Business Profile comments: there the call still answers "Comment deleted successfully" but nothing changes, so don't tell the user it was deleted.
 - `hide-comment`: Facebook, Instagram, Threads, X and YouTube can hide a comment, and Facebook, Instagram and YouTube can show it again (`hidden: false`). LinkedIn, Bluesky and Mastodon can't hide: use `delete-comment` there if the user wants it gone, though on Bluesky and Mastodon it removes only the account's own replies. TikTok, Pinterest, Telegram and Google Business Profile can't hide or delete comments, and Slack and Discord can't hide them. Hiding never deletes.
@@ -113,28 +130,29 @@ Read the brand before you write anything.
 
 - `create-workspace`: `name`, `timezone` (an IANA name such as `Europe/London`), optional `language`. Refused past the plan's number of workspaces (`limit: workspaces`). On the older plans that bill each extra workspace, an extra one is refused too: the user makes that one in PostSyncer.
 - `get-workspace-settings` and `update-workspace-settings`: name, time zone, language, posting times (`queue_slots`), and what new posts made in the app start with (`auto_repost`, `auto_plugs`, `comment_moderation`). Send only what changes; a list you send replaces the saved one, and nothing is saved unless all of it passes.
-- `delete-workspace` deletes a workspace for good, with its posts, accounts, analytics and settings. An owner's last workspace is never deleted. Confirm first.
+- `delete-workspace` deletes a workspace for good, with its posts, accounts, analytics and settings. Only the workspace's owner can delete it, and never their last workspace. Confirm first.
 
 ## Team
 
-Owners and managers manage the team, as in the app.
+Owners and admins manage the team, as in the app.
 
-- `list-team-members`: teammates and invitations not accepted yet (`is_active: false`), with the `roles` someone can be invited as.
-- `invite-team-member` (`workspace_id`, `email`, `role`): PostSyncer keeps the email address, makes an account for it when there is none, and sends one invitation email with a link that works for 7 days. Paid plans only. Ask the user first.
-- `update-team-member`: a new `role`, which emails no one, or `resend_invitation: true`, which emails a new link (one invitation a day to an address for each workspace, the first included). Not both at once.
-- `remove-team-member`: takes someone out of the workspace, or cancels an invitation. Their account and what they made stay, and it emails no one.
+- `list-team-members`: each member with their role and `pending_approvals` (posts waiting for their approval), each invitation not accepted yet with its `invitation_id`, and the `roles` someone can be invited as (Admin, Publisher, Content Creator, Client).
+- `invite-team-member` (`workspace_id`, `email`, `role`): PostSyncer keeps the email address and sends one invitation email with a link that works for 7 days; the answer has the `invitation_id`. The membership, and an account for an address with none, come only when they accept. Paid plans only. Ask the user first.
+- `update-team-member`: a new `role` for a member (`member_id`) or an invitation (`invitation_id`), or `resend_invitation: true` with the `invitation_id`, which emails a new link (one invitation a day to an address for each workspace, the first included). Not both at once. A new role emails no one, unless a post still waiting is left with nobody who can approve it: then the workspace's approvers are asked.
+- `remove-team-member`: takes a member out of the workspace and off the posts waiting for their approval, or cancels an invitation (`invitation_id`). Their account and what they made stay.
+- Seven days after the owner's plan stops including a team, the other members can only read and write team notes: their other changes are refused with `team_read_only`, and only the owner can approve posts. The owner is never limited.
 
 ## Notifications
 
 - `list-notifications` (30 a page, `tab`: `needs`, `activity`, `unread`, `all`, `done`) and `update-notifications` (mark `ids` read, unread or dismissed, or `all: true`).
-- `get-notification-settings` and `update-notification-settings`: which events reach the user in the app, by email, on Telegram and by push, and the workspace's Slack, Discord and Telegram channels. Changing a channel needs an owner's or manager's role.
+- `get-notification-settings` and `update-notification-settings`: which events reach the user in the app, by email, on Telegram and by push, and the workspace's Slack, Discord and Telegram channels. Changing a channel needs an owner's or admin's role.
 - To connect a chat app, `create-notification-connect-link` (`kind`: `slack`, `discord` or `telegram`) gives a link for the user to open. After Slack, `list-slack-channels`, then `create-notification-destination` for the channel.
 - `test-notification-destination` sends one test message. `delete-notification-destination` stops notifications to a channel for good.
 - Webhook endpoints have their own tools; these refuse them.
 
 ## Blog-to-social
 
-A blog feed turns a workspace's new articles into posts for the accounts picked, written with AI from the owner's credits, only while the owner is on a paid plan.
+A blog feed turns a workspace's new articles into posts for the accounts picked, written with AI from the owner's credits, only while the owner is on a paid plan. Every role can read the feeds; only an owner, admin or publisher may add, change, pause or delete one. A feed's posts are scheduled while the person who last saved it can publish; otherwise each waits for approval.
 
 - `list-blog-sources`, `create-blog-source`, `update-blog-source` (pause with `active: false`, start again with `active: true`), `delete-blog-source` (its posts stay).
 - `create-blog-source` reads the address first and refuses one with no article. `posting_schedule` is `DRAFT` (each post waits as a draft), `DAILY` (at `posting_time`) or `AUTO_QUEUE` (the next free posting time). Offer `DRAFT` unless the user wants the posts to go out on their own, and ask before `DAILY` or `AUTO_QUEUE`.
@@ -145,7 +163,7 @@ Paid plans only. `list-products`, `create-product` (a `name` no other product in
 
 ## Contacts
 
-The people who commented on a workspace's posts, as PostSyncer already keeps them from those comments, with the team's notes and contact lists. Owners and managers only, on paid plans. None of these tools contacts anyone or changes anything on a network.
+The people who commented on a workspace's posts, as PostSyncer already keeps them from those comments, with the team's notes and contact lists. Owners and admins only, on paid plans. None of these tools contacts anyone or changes anything on a network.
 
 - `list-contacts` (search, filter by network or list, sort, up to 100 a page) and `get-contact` (their lists, notes, and the posts they commented on with their comments).
 - `update-contact`: add or edit notes, and add to or remove from lists. `update-contact-lists`: create or rename lists.
@@ -160,7 +178,8 @@ The people who commented on a workspace's posts, as PostSyncer already keeps the
 ## Permissions and plans
 
 - When a tool is refused for a missing permission, tell the user which permission to turn on in PostSyncer under Settings → API. Permissions are `resource:action`, for example `posts:read`.
-- Without `posts:schedule` or `posts:publish`, save a `draft` the user approves in PostSyncer. `approve-post` needs `posts:approve`. `put-back-account-posts` needs `posts:update` and `posts:schedule`.
+- Without `posts:schedule` or `posts:publish`, save a `draft` the user approves in PostSyncer. `approve-post` and `reject-post` need `posts:approve`. `put-back-account-posts` needs `posts:update` and `posts:schedule`.
+- The user's workspace role still applies. A Content Creator's posts go for approval. A Client adds team notes on posts, but can't create posts, reply to, hide or delete comments on the networks, list the workspace's accounts or media library, or spend its AI credits.
 - The Free plan has 2 social accounts, 1 workspace, 20 scheduled or published posts a month (drafts don't count), 100 AI credits a month, and analytics for the last 7 days in `get-analytics-summary`, `get-analytics-workspace` and `get-analytics-account`. `get-analytics-post` isn't limited to those days, but on Free a post's numbers are read only in its first 7 days.
 - On Free, new posts go to 2 accounts: the owner's picks, or 2 picked for them. That includes owners who used to pay. When PostSyncer offers a first week, new sign-ups get 10 accounts for their first 7 days. The other accounts have `plan_allows_posting: false` in `list-accounts`: `create-post` and `update-post` refuse to schedule or publish to them (`limit: free_accounts`), and so does `approve-post` with `publish` or `schedule`; `retry-post` is refused while the post failed on one of them. A draft works. With `accounts` left out, they're left out of the workspace's default accounts and listed in `skipped_accounts`: tell the user its `message`. Post to the other accounts, or save a draft; the owner can pick other accounts in PostSyncer. Posts already scheduled when an owner drops to Free still go to all their accounts for 30 days.
 - Paid plans only: creating or editing labels and campaigns (and adding them to a post), comment moderation, contact collection, `analyze-twitter-post`, `analyze-video`, inviting team members, products and contacts. A blog feed can be saved on Free, but its posts are written only on paid plans. A second workspace of your own is refused on Free (`limit: workspaces`). On Free these answer with an error that names the paid feature: pass it on to the user and don't retry. Turning moderation or contact collection off works on every plan.
@@ -172,6 +191,7 @@ The people who commented on a workspace's posts, as PostSyncer already keeps the
 - Tools named `delete-*`, `hide-comment`, `reply-to-review` and replies to social comments act on real accounts or remove data. Call them only when the user clearly asked.
 - `delete-post` also deletes a published post from the networks, except Instagram and TikTok, where it stays up. On Discord it also deletes the thread PostSyncer's bot started for the post, members' replies included. Make sure the user means everywhere.
 - `invite-team-member` and a resent invitation email a real person, `delete-workspace` removes a whole workspace, and a blog feed set to `DAILY` or `AUTO_QUEUE` publishes on its own. Ask first.
+- `send-post-to-client`, `send-post-back-to-client` and `resend-client-review-link` email a client, and `override-approval` sends a post on without the approval it waits for. Only on the user's yes.
 - Echo back what you made: networks, accounts, time, and the post ID from the answer.
 
 ## Example prompts
@@ -181,5 +201,6 @@ The people who commented on a workspace's posts, as PostSyncer already keeps the
 - "Upload these 3 product shots and draft an Instagram carousel with a first comment containing the link"
 - "How did last week's posts perform across all workspaces?"
 - "Reply to our new Google reviews"
+- "Show me the posts waiting for my approval"
 - "Why is my webhook failing?"
 - "Turn our blog's new articles into LinkedIn drafts"

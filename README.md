@@ -2,7 +2,7 @@
 
 Schedule, publish, and analyze social media posts from Claude Code, Claude Cowork, Cursor, Codex, Gemini CLI, Grok Build and Grok Bot — across **14 platforms**: X (Twitter), Instagram, Facebook, LinkedIn, TikTok, YouTube, Threads, Bluesky, Mastodon, Pinterest, Telegram, Google Business Profile, Slack, and Discord.
 
-The plugin bundles the official **PostSyncer MCP server** (`https://postsyncer.com/mcp`) plus a skill that teaches Claude the full PostSyncer workflow: workspaces, their settings and brand voice, connected accounts, posts (publish now / schedule / draft / repeat), threads, first comments, approvals, media library, saved snippets and hashtag groups, campaigns, labels, comments, Google reviews, webhooks, performance analytics, the team, notifications, blog-to-social feeds and products.
+The plugin bundles the official **PostSyncer MCP server** (`https://postsyncer.com/mcp`) plus a skill that teaches Claude the full PostSyncer workflow: workspaces, their settings and brand voice, connected accounts, posts (publish now / schedule / draft / repeat), threads, first comments, approvals and client sign-off, connect links, media library, saved snippets and hashtag groups, campaigns, labels, comments, Google reviews, webhooks, performance analytics, the team, notifications, blog-to-social feeds and products.
 
 ## Install
 
@@ -67,13 +67,14 @@ Sign in with OAuth: run `/mcp` inside Claude Code, select `postsyncer`, and clic
 - *"How did last week's posts perform across all my workspaces?"*
 - *"Repeat this post every Monday for a month"*
 - *"Invite sam@example.com to my workspace as a Content Creator"*
+- *"Show me the posts waiting for my approval"*
 
 ## What's included
 
 | Component | Description |
 |---|---|
-| MCP server | Remote HTTP server at `postsyncer.com/mcp` with PostSyncer's API v1 actions as tools (121 today) |
-| `postsyncer` skill | Workflow guidance: brand voice first, discovery, media prep, posting rules, threads, first comments, scheduling, repeats, approvals, snippets, comments, Google reviews, webhooks, analytics, plans |
+| MCP server | Remote HTTP server at `postsyncer.com/mcp` with PostSyncer's API v1 actions as tools (136 today; the 14 client approval tools show only in workspaces that have client approvals on) |
+| `postsyncer` skill | Workflow guidance: brand voice first, discovery, media prep, posting rules, threads, first comments, scheduling, repeats, approvals and client sign-off, connect links, snippets, comments, Google reviews, webhooks, analytics, the team, plans |
 
 ## AI features
 
@@ -89,12 +90,13 @@ A few tools pass your request to an AI model that writes the answer. These model
 
 Most tools only read. These change things in PostSyncer or on your social accounts. The server tells Claude to confirm with you before publishing right away or deleting.
 
-- **Publish and schedule:** `create-post` and `update-post` publish or schedule posts on your connected accounts. `approve-post` publishes or schedules a post that waits for approval. `put-back-account-posts` puts a reconnected account back on its scheduled posts.
+- **Publish and schedule:** `create-post` and `update-post` publish or schedule posts on your connected accounts. `approve-post` publishes or schedules a post that waits for approval, and `override-approval` sends one on without the approval it waits for. `put-back-account-posts` puts a reconnected account back on its scheduled posts.
+- **Approvals:** `reject-post` sends a waiting post back to its writer, who is emailed the reason. `change-post-reviewers` and `send-post-back-for-team-check` ask the people they name to check a post. `send-post-to-client`, `send-post-back-to-client` and `resend-client-review-link` email a client. `withdraw-approval-request` takes a waiting post back to a draft. `add-client-reviewer`, `update-client-reviewer` and `remove-client-reviewer` add a client who signs posts off from a review link, turn their link off or on, or remove them. `accept-comment-suggestion` changes a post's words as a team comment suggested, `dismiss-comment-suggestion` closes a suggestion, and `resolve-comment` resolves a team thread.
 - **Post in public:** `create-comment`, answering a comment from the network, posts a reply there. `reply-to-review` posts a public reply to a Google review and replaces any earlier one. `update-post-auto-plug` posts a follow-up reply once a post reaches a number you set.
-- **Hide and delete:** `hide-comment` hides a comment on its network. Each `delete-*` tool removes what it names for good: posts, media, folders, labels, campaigns, snippets, comments, review replies, webhooks, workspaces (with their posts, accounts and analytics), API keys, notification channels, blog feeds, products, contacts, contact notes and contact lists. `delete-account` disconnects a social account, and `remove-team-member` takes someone out of a workspace.
+- **Hide and delete:** `hide-comment` hides a comment on its network. Each `delete-*` tool removes what it names for good: posts, media, folders, labels, campaigns, snippets, comments, review replies, webhooks, workspaces (with their posts, accounts and analytics), API keys, notification channels, blog feeds, products, contacts, contact notes and contact lists. `delete-account` disconnects a social account, and `remove-team-member` takes someone out of a workspace or cancels an invitation.
 - **Comments, brand and settings:** `update-post-comment-moderation` sets rules that hide or delete comments and AI replies. `update-post-contact-collection` adds a post's commenters to a contact list. `update-account-defaults` sets the settings an account's new posts start from. `update-brand` and the other `update-*` tools change what they name.
-- **Access and outside addresses:** `create-account-connect-link` makes a link where someone connects social accounts to your workspace without a PostSyncer login. `create-webhook`, `update-webhook` and `test-webhook` send events to an https address you choose. `create-media-upload-link` makes an upload page (below).
-- **Team:** `invite-team-member` emails an invitation to the address you give and makes an account for it when there is none. `update-team-member` changes a role, or emails the invitation again.
+- **Access and outside addresses:** `create-account-connect-link` makes a link where someone connects social accounts to your workspace without a PostSyncer login, and `revoke-account-connect-link` takes one back. `create-webhook`, `update-webhook` and `test-webhook` send events to an https address you choose. `create-media-upload-link` makes an upload page (below).
+- **Team:** `invite-team-member` emails an invitation to the address you give; the membership, and an account for an address with none, come only when they accept. `update-team-member` changes a role, or emails the invitation again. A role change or a removal that leaves a waiting post with nobody who can approve it asks the workspace's approvers instead.
 - **Workspaces:** `create-workspace` makes a workspace you own. `update-workspace-settings` changes its name, time zone, posting times and what new posts start with.
 - **Notifications:** `create-notification-connect-link` makes a link to connect Slack, Discord or Telegram. `create-notification-destination` sends the workspace's notifications to a Slack channel, and `test-notification-destination` sends a test message there. `delete-notification-destination` stops them; PostSyncer's Discord webhook then leaves the channel and its bot leaves a Telegram group.
 - **Blog feeds:** `create-blog-source` turns a blog's new articles into posts on the accounts you pick, saved as drafts or scheduled on their own (`DAILY` or `AUTO_QUEUE`).
