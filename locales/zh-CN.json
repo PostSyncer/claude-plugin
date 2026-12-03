@@ -1,0 +1,23 @@
+{
+  "displayName": "PostSyncer",
+  "shortDescription": "社交媒体发布与排期",
+  "longDescription": "在 PostSyncer 中连接的账号上安排和发布社交媒体帖子，支持 14 个平台：X、Instagram、Facebook、LinkedIn、TikTok、YouTube、Threads、Bluesky、Mastodon、Pinterest、Telegram、Google 商家资料、Slack 和 Discord。可以按品牌语气撰写内容、设置重复发布，管理媒体、营销活动和标签，回复评论和 Google 评价，并查看帖子和账号的数据分析。",
+  "developerName": "PostSyncer",
+  "tryPrompts": [
+    "列出我的 PostSyncer 账号",
+    "把一条 X 帖子和一条 LinkedIn 帖子安排在明天上午 9 点",
+    "这个月我哪条帖子的浏览量最高"
+  ],
+  "mcpOverrides": {
+    "postsyncer": {
+      "displayName": "PostSyncer",
+      "description": "PostSyncer 中的帖子、账号、媒体、评论和数据分析"
+    }
+  },
+  "skillOverrides": {
+    "postsyncer": {
+      "displayName": "PostSyncer",
+      "description": "使用 PostSyncer 撰写、排期和发布帖子"
+    }
+  }
+}

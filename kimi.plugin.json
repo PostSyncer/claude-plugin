@@ -1,0 +1,44 @@
+{
+  "$schema": "https://statics.kimi.ai/catalog/schemas/kimi.plugin.schema.json",
+  "name": "postsyncer",
+  "version": "1.7.1",
+  "description": "Social media scheduling and analytics from Kimi: create, schedule, and repeat posts across X, Instagram, Facebook, LinkedIn, TikTok, YouTube, Threads, Bluesky, Mastodon, Pinterest, Telegram, Google Business Profile, Slack, and Discord; write in your brand voice; manage media, saved snippets, campaigns, labels, comments, Google reviews, webhooks, performance analytics, workspaces, your team, notifications, blog-to-social feeds, and products via the PostSyncer MCP server",
+  "keywords": ["postsyncer", "social-media", "scheduling", "analytics", "mcp"],
+  "author": "PostSyncer",
+  "homepage": "https://postsyncer.com/mcp-social-media",
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": {
+    "postsyncer": {
+      "url": "https://postsyncer.com/mcp"
+    }
+  },
+  "interface": {
+    "defaultLocale": "en-US",
+    "locales": "./locales/",
+    "displayName": "PostSyncer",
+    "shortDescription": "Social media posting",
+    "longDescription": "Schedule and publish social media posts to the accounts you connected in PostSyncer, on 14 networks: X, Instagram, Facebook, LinkedIn, TikTok, YouTube, Threads, Bluesky, Mastodon, Pinterest, Telegram, Google Business Profile, Slack and Discord. Write in your brand voice, repeat posts, manage media, campaigns and labels, answer comments and Google reviews, and read post and account analytics.",
+    "developerName": "PostSyncer",
+    "websiteURL": "https://postsyncer.com/mcp-social-media",
+    "iconUrl": "https://postsyncer.com/web-app-manifest-512x512.png",
+    "category": "PRODUCTIVITY",
+    "tryPrompts": [
+      "List my PostSyncer accounts",
+      "Schedule an X and a LinkedIn post for tomorrow at 9am",
+      "Which of my posts got the most views this month"
+    ],
+    "mcpOverrides": {
+      "postsyncer": {
+        "displayName": "PostSyncer",
+        "description": "Posts, accounts, media, comments and analytics in PostSyncer"
+      }
+    },
+    "skillOverrides": {
+      "postsyncer": {
+        "displayName": "PostSyncer",
+        "description": "Write, schedule and publish posts with PostSyncer"
+      }
+    }
+  }
+}
