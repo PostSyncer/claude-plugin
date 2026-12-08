@@ -26,7 +26,7 @@ Read the brand before you write anything.
 3. **Prepare media**: pass a public link in the post's `media` array, or put the file in the media library first and use the media ids: `upload-media-from-url` for a link, `upload-media-file` for a file attached in ChatGPT or one whose bytes you have yourself, and an upload link for any other file the user has (see [Media and video](#media-and-video)).
 4. **Post**: call `create-post` with `workspace_id`, `schedule_type` (`publish_now` | `schedule` | `draft`) and `content` (thread items: `{ text, media?, cover_image?, is_first_comment?, first_comment_delay? }`). Optional: `accounts` (`[{ id, settings? }]`), `schedule_for` (`{ date: "Y-m-d", time: "H:i", timezone? }`), `labels`, `campaign_id`, and repeat options (`repeatable`, `repeatable_times`, `repeatable_gap`, `repeatable_gap_unit`, `repeatable_accounts`).
 5. **Check**: `get-post` shows its state; `get-post-history` shows who changed what and what each network did with it.
-6. **Analyze**: `get-analytics-summary`, `get-analytics-workspace`, `get-analytics-account`, `get-analytics-post`.
+6. **Analyze**: `get-analytics-summary`, `get-analytics-workspace`, `get-analytics-account`, `get-analytics-post`, and `get-year-recap` for the year in posts.
 7. **Engage**: answer comments and Google reviews (see below).
 
 ## Posting rules
@@ -121,6 +121,7 @@ Read the brand before you write anything.
 - `get-analytics-post`: how one post did on each network. It takes no dates, and Free doesn't limit it. All analytics tools need `analytics:read`.
 - `get-analytics-account` also gives, on paid plans, `audience` for Instagram, Threads, YouTube, LinkedIn Pages and TikTok (`connection: business`): who follows the account (countries, cities, ages and gender; a Page's industries, seniority, job functions and company sizes) and its follows and unfollows, link taps or clicks, or Page or profile views over the dates. For Instagram and TikTok, `audience.online_hours.best` is the 3 weekday-hours (0 = Sunday, on the workspace's clock) its followers are most online: a real best time to post there, so say where it comes from. Instagram, Threads and TikTok share who follows from 100 followers, and TikTok shares numbers only once Analytics is on in the TikTok app. A Google Business Profile location's `google_business.search_terms` is what people searched to find it, by month.
 - `sync-post-analytics` refreshes a post's numbers from the networks in the background. On Free it reads nothing and answers `skipped: true`.
+- `get-year-recap` gives a workspace's year recap ("Synced 2026"): its year in posts as 1080 x 1350 picture cards to share, a `caption` (no hashtag, no link) and the `numbers` behind them. `status` is `ready`, `making` (ask again in a minute), `none` (fewer than `min_posts` posts this year) or `off` (the recap is rolling out and isn't on for this workspace yet). To post the cards, upload each card `url` with `upload-media-from-url`, then `create-post` with the caption once the user says yes. On Free there are no views, top post or followers cards.
 
 ## Webhooks
 

@@ -84,7 +84,7 @@ Sign in with OAuth: run `/mcp` inside Claude Code, select `postsyncer`, and clic
 
 | Component | Description |
 |---|---|
-| MCP server | Remote HTTP server at `postsyncer.com/mcp` with PostSyncer's API v1 actions as tools (137 today; the 14 client approval tools show only in workspaces that have client approvals on) |
+| MCP server | Remote HTTP server at `postsyncer.com/mcp` with PostSyncer's API v1 actions as tools (149 today; the client approval tools show only in workspaces that have client approvals on) |
 | `postsyncer` skill | Workflow guidance: brand voice first, discovery, media prep, posting rules, threads, first comments, scheduling, repeats, approvals and client sign-off, connect links, snippets, comments, Google reviews, webhooks, analytics, the team, plans |
 
 ## AI features
