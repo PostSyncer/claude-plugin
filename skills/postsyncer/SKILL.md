@@ -95,7 +95,7 @@ Read the brand before you write anything.
 - **Campaigns**: `list-campaigns` (optional `workspace_id`, `status`), `create-campaign`, `get-campaign`, `update-campaign`, `delete-campaign`. Add a post with `campaign_id`. A campaign's status follows its dates; set `DRAFT` or `CANCELLED` to hold it there.
 - **Post settings**:
   - `update-post-auto-plug`: PostSyncer replies with a follow-up, such as a link, once likes, reposts, replies or views reach a number you set (whichever comes first). Works on X, Instagram, Facebook, LinkedIn, Threads, Bluesky, Mastodon and TikTok (`connection: business`), for up to 90 days after the post goes out.
-  - `update-post-comment-moderation`: rules and AI checks that take comments down, and AI auto-replies.
+  - `update-post-comment-moderation`: rules and AI checks (profanity, negativity, AI slop and bot spam, topics) that hide, delete or flag comments.
   - `update-post-contact-collection`: collect commenters into a CRM list.
 
 ## Comments
