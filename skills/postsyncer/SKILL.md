@@ -82,7 +82,7 @@ Read the brand before you write anything.
 
 ## Connecting accounts
 
-- `create-account-connect-link` gives a link where the user, or their client, signs in to a network and picks the accounts; no PostSyncer login is needed. Pass one network as `provider` or several as `providers`: the page has a button for each. One connect per network, for 7 days; the link stops if whoever made it leaves the workspace or can no longer add accounts. Then `list-accounts` shows the new accounts.
+- `create-account-connect-link` gives a link where the user, or their client, signs in to a network and picks the accounts; no PostSyncer login is needed. Pass one network as `provider` or several as `providers`: the page has a button for each. For multi-tenant apps, optionally pass `headless: true` (single OAuth provider, skips the hosted landing screen), `redirect_url` (sends the user back to your app and suppresses the owner connect email), and `callback_state` (echoed in `?state=...` and the `account.connected` webhook). One connect per network, for 7 days; the link stops if whoever made it leaves the workspace or can no longer add accounts. Then `list-accounts` shows the new accounts.
 - `list-account-connect-links` lists the workspace's links with each one's `state` (`open`, `used`, `expired`, `revoked` or `stopped`) and the networks connected through it. An open link has its `url`; for a `stopped` one, make a new link.
 - `revoke-account-connect-link` takes back an open or stopped link at once; accounts already connected through it stay, and nobody is emailed. Ask first.
 - `get-account` shows one account, how many scheduled posts go to it, its `post_defaults`, and Pinterest `boards`.
@@ -131,7 +131,7 @@ Read the brand before you write anything.
 
 ## Workspaces and settings
 
-- `create-workspace`: `name`, `timezone` (an IANA name such as `Europe/London`), optional `language`. Refused past the plan's number of workspaces (`limit: workspaces`). On the older plans that bill each extra workspace, an extra one is refused too: the user makes that one in PostSyncer.
+- `create-workspace`: `name`, `timezone` (an IANA name such as `Europe/London`), optional `language`, and optional `external_id` (unique per owner, for 1:1 tenant mapping). `list-workspaces` also accepts optional `external_id`, `page`, and `per_page`. Refused past the plan's number of workspaces (`limit: workspaces`). On the older plans that bill each extra workspace, an extra one is refused too: the user makes that one in PostSyncer.
 - `get-workspace-settings` and `update-workspace-settings`: name, time zone, language, posting times (`queue_slots`), and what new posts made in the app start with (`auto_repost`, `auto_plugs`, `comment_moderation`). Send only what changes; a list you send replaces the saved one, and nothing is saved unless all of it passes.
 - `delete-workspace` deletes a workspace for good, with its posts, accounts, analytics and settings. Only the workspace's owner can delete it, and never their last workspace. Confirm first.
 
