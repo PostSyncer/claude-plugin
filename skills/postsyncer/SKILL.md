@@ -126,13 +126,13 @@ Read the brand before you write anything.
 - `get-analytics-account` also gives, on paid plans, `audience` for Instagram, Threads, YouTube, LinkedIn Pages and TikTok (`connection: business`): who follows the account (countries, cities, ages and gender; a Page's industries, seniority, job functions and company sizes) and its follows and unfollows, link taps or clicks, or Page or profile views over the dates. For Instagram and TikTok, `audience.online_hours.best` is the 3 weekday-hours (0 = Sunday, on the workspace's clock) its followers are most online: a real best time to post there, so say where it comes from. Instagram, Threads and TikTok share who follows from 100 followers, and TikTok shares numbers only once Analytics is on in the TikTok app. A Google Business Profile location's `google_business.search_terms` is what people searched to find it, by month.
 - `sync-post-analytics` refreshes a post's numbers from the networks in the background. On Free it reads nothing and answers `skipped: true`.
 - `get-year-recap` gives a workspace's year recap ("Synced 2026"): its year in posts as 1080 x 1350 picture cards to share, a `caption` (no hashtag, no link) and the `numbers` behind them. `status` is `ready`, `making` (ask again in a minute), `none` (fewer than `min_posts` posts this year) or `off` (not shown now: it's shown until January 31 of the year after). To post the cards, upload each card `url` with `upload-media-from-url`, then `create-post` with the caption once the user says yes. On Free there are no views, top post or followers cards.
-- **Client analytics reports**: `list-analytics-reports`, `create-analytics-report` (shareable white-label read-only report link with custom brand name, logo, accent color, intro note and optional expiry) and `delete-analytics-report`.
+- **Client analytics reports**: `list-analytics-reports`, `create-analytics-report`, `update-analytics-report` (shareable white-label read-only report link with custom brand name, logo or `logo_media_id`, accent color, intro note, active toggle and optional expiry; hiding PostSyncer branding requires a paid plan) and `delete-analytics-report`.
 - **Video retention**: `get-video-retention` returns a published YouTube video's 0 to 100% audience retention curve (with 10%, 50% and 90% checkpoints) and aggregate watch metrics for TikTok and Instagram Reels.
 
 ## Links and UTM presets
 
-- **UTM presets**: `list-utm-presets`, `create-utm-preset` and `delete-utm-preset` save reusable UTM parameter sets for campaign tracking.
-- **Short links**: `list-short-links`, `create-short-link` (creates a tracked `postsyncer.com/l/{code}` redirect with optional UTM preset) and `delete-short-link`.
+- **UTM presets**: `list-utm-presets`, `create-utm-preset`, `update-utm-preset` and `delete-utm-preset` save reusable UTM parameter sets for campaign tracking (`posts:*` permissions).
+- **Short links**: `list-short-links`, `create-short-link`, `shorten-post-links` (applies UTM presets and optionally shortens URLs in caption text on paid plans) and `delete-short-link` (`posts:*` permissions).
 
 ## Webhooks
 
