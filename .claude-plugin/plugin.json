@@ -1,13 +1,18 @@
 {
   "name": "postsyncer",
   "displayName": "PostSyncer",
-  "version": "1.9.4",
+  "version": "1.9.5",
   "description": "Social media scheduling and analytics from Claude: create, schedule, and repeat posts across X, Instagram, Facebook, LinkedIn, TikTok, YouTube, Threads, Bluesky, Mastodon, Pinterest, Telegram, Google Business Profile, Slack, and Discord; write in your brand voice; manage media, saved snippets, campaigns, labels, comments, Google reviews, webhooks, performance analytics, workspaces, your team, notifications, blog-to-social feeds, and products via the PostSyncer MCP server. Some answers (X post and video analysis, AI comment replies, brand text, blog feed posts) are written by AI models PostSyncer runs, not by Claude; its main provider is Anthropic",
   "author": {
     "name": "PostSyncer",
     "email": "support@postsyncer.com",
     "url": "https://github.com/PostSyncer"
   },
+  "homepage": "https://postsyncer.com",
+  "documentationUrl": "https://postsyncer.com/docs/mcp/overview",
+  "supportUrl": "https://postsyncer.com/docs/introduction#help",
+  "privacyPolicyUrl": "https://postsyncer.com/privacy-policy",
+  "termsOfServiceUrl": "https://postsyncer.com/terms-of-service",
   "license": "MIT",
   "keywords": [
     "postsyncer",
