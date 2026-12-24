@@ -1,8 +1,8 @@
 {
   "name": "postsyncer",
   "displayName": "PostSyncer",
-  "version": "1.9.6",
-  "description": "Social media scheduling and analytics from Claude. Create, schedule and repeat posts on X (Twitter), Instagram, Facebook, LinkedIn, TikTok, YouTube, Threads, Bluesky, Mastodon, Pinterest, Telegram, Google Business Profile, Slack and Discord. Get posts approved by your team or clients, reply to comments and see which posts did best. Some answers, such as X post and video analysis, are written by AI models PostSyncer runs (Anthropic is the main provider), not by Claude.",
+  "version": "1.9.7",
+  "description": "Social media scheduler for marketing teams, agencies and creators. Plan, schedule and publish posts from Claude to X (Twitter), Instagram, Facebook, LinkedIn, TikTok, YouTube, Threads, Bluesky, Mastodon, Pinterest, Telegram, Google Business Profile, Slack and Discord. Social media management in one place: content calendar, approvals, comments, scheduling and analytics. Some answers, such as video analysis, are written by AI models PostSyncer runs, not by Claude; its main provider is Anthropic.",
   "author": {
     "name": "PostSyncer",
     "email": "support@postsyncer.com",
